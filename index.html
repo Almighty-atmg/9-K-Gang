@@ -520,13 +520,13 @@
       font-weight: 700;
     }
 
-    /* Inside Folder Grid — Cleaner Readability */
+    /* Inside Folder Grid — Title Always Shown Directly Under Each Pic */
     .folder-items-view {
       flex: 1;
       overflow-y: auto;
       padding: 1.4rem 0.6rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1.35rem;
       align-content: start;
     }
@@ -548,7 +548,7 @@
     }
 
     .item-thumb {
-      height: 185px;
+      height: 175px;
       background: #0d0f18;
       overflow: hidden;
       flex-shrink: 0;
@@ -563,37 +563,37 @@
     }
 
     .item-info {
-      padding: 1.1rem 1.15rem 1.2rem;
+      padding: 0.95rem 1.05rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
       flex: 1;
     }
 
+    .item-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-coral);
+      line-height: 1.3;
+    }
+
     .item-file {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-family: monospace;
       color: var(--accent-gold);
       word-break: break-all;
     }
 
-    .item-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
     .item-desc-preview {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      line-height: 1.55;
+      line-height: 1.5;
       overflow-wrap: break-word;
     }
 
     .item-card-cue {
       margin-top: auto;
-      padding-top: 0.5rem;
+      padding-top: 0.45rem;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-lavender);
@@ -865,7 +865,7 @@
           <button class="filter-btn" data-folder="Random">Random</button>
           <button class="filter-btn" data-folder="Videos">Videos</button>
           <button class="filter-btn" data-folder="Jaya">Jaya</button>
-          <button class="filter-btn" data-folder="Harlet">Harlet</button>
+          <button class="filter-btn" data-folder="Harlet">Harletet</button>
           <button class="filter-btn" data-folder="The Girls">The Girls</button>
           <button class="filter-btn" data-folder="Extras">Extras</button>
         </div>
@@ -1013,7 +1013,7 @@
           { type: "image", src: "media/DSCN1981.JPG", title: "Anushthan*2", desc: "Standing Ass" },
           { type: "image", src: "media/DSCN1982.JPG", title: "Sharvi", desc: "Fell For The Trap" },
           { type: "image", src: "media/DSCN1986.JPG", title: "Aariz", desc: "Trying to block the shot in afternoon sunlight at 12:45 PM." },
-          { type: "image", src: "media/DSCN1989.JPG", title: "Palm Tree & Glasses", desc: "Outdoor shot looking up with palm trees at 12:49 PM." },
+            { type: "image", src: "media/DSCN1989.JPG", title: "Haider", desc: "Handsome Boy" },
           { type: "image", src: "media/DSCN1991.JPG", title: "World Unity Convention Centre", desc: "Group lineup on the steps outside at 12:53 PM." },
           { type: "image", src: "media/DSCN1994.JPG", title: "Pinakshi", desc: "Such A Handsome Penguin" },
           { type: "image", src: "media/DSCN1997.JPG", title: "How To Develope A Composter", desc: "Us Thinking How Will We Pass The Finals" },
@@ -1092,7 +1092,7 @@
         ]
       },
       {
-        name: "Harlet",
+        name: "Harletet",
         summary: "wow",
         items: [
           {
@@ -1273,8 +1273,8 @@
             }
           </div>
           <div class="item-info">
-            <div class="item-file">${item.src.replace("media/", "")}</div>
             <h3 class="item-title">${item.title}</h3>
+            <div class="item-file">${item.src.replace("media/", "")}</div>
             <p class="item-desc-preview">${item.desc}</p>
             <div class="item-card-cue">Click to zoom & enlarge →</div>
           </div>
@@ -1387,7 +1387,6 @@
       dragging = false;
     });
 
-    // Touch events: pinch-to-zoom, pan when zoomed, and swipe left/right at 1x zoom
     viewport.addEventListener("touchstart", (e) => {
       if (e.target.closest("button")) return;
       if (e.touches.length === 2) {
