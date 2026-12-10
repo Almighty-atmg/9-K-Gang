@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Class 9-K | Memory Vault</title>
+  <title>Class 9-K | Memory Folders</title>
   <style>
     :root {
-      --bg-dark: #070a10;
-      --bg-card: rgba(14, 20, 33, 0.88);
-      --neon-green: #00ff88;
-      --neon-cyan: #00e5ff;
-      --sakura-pink: #ff85b3;
-      --sakura-light: #ffd1e3;
-      --text-main: #eef5ff;
-      --text-muted: #94a3b8;
-      --border-glow: rgba(0, 255, 136, 0.25);
+      --bg-dark: #10121d;
+      --bg-card: #181b2b;
+      --accent-coral: #f28482;
+      --accent-gold: #f6bd60;
+      --accent-lavender: #c8b6ff;
+      --sakura-pink: #ff9ebb;
+      --sakura-soft: #ffd6e5;
+      --text-main: #f4f6fb;
+      --text-muted: #a4acc4;
+      --border-subtle: rgba(255, 255, 255, 0.11);
     }
 
     * {
@@ -29,26 +30,23 @@
       color: var(--text-main);
       min-height: 100vh;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(255, 133, 179, 0.09) 0%, transparent 42%),
-        radial-gradient(circle at 82% 78%, rgba(0, 255, 136, 0.07) 0%, transparent 45%);
+        radial-gradient(circle at 15% 15%, rgba(255, 158, 187, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(200, 182, 255, 0.08) 0%, transparent 45%);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* ================= SECURITY VAULT LOCK OVERLAY ================= */
+    /* ================= LOCK SCREEN (BIG TEXT, NO GLOW) ================= */
     #vaultGate {
       position: fixed;
       inset: 0;
       z-index: 5000;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(0, 255, 136, 0.12), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(255, 133, 179, 0.1), transparent 50%),
-        #05070c;
+      background: #0d0f18;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     #vaultGate.unlocked {
@@ -59,91 +57,79 @@
 
     .lock-card {
       width: 100%;
-      max-width: 460px;
-      background: rgba(11, 16, 28, 0.92);
-      border: 1px solid rgba(0, 255, 136, 0.35);
+      max-width: 560px;
+      background: #171a29;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      padding: 2.5rem 2rem;
+      padding: 3rem 2.2rem;
       text-align: center;
-      box-shadow:
-        0 0 40px rgba(0, 255, 136, 0.14),
-        inset 0 0 24px rgba(0, 229, 255, 0.05);
-      backdrop-filter: blur(14px);
     }
 
     .lock-title {
-      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-size: clamp(3.1rem, 8.5vw, 5.1rem);
       font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--neon-green);
-      text-shadow:
-        0 0 12px rgba(0, 255, 136, 0.8),
-        0 0 28px rgba(0, 255, 136, 0.45),
-        0 0 50px rgba(0, 229, 255, 0.25);
-      margin-bottom: 0.65rem;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      color: var(--accent-coral);
+      margin-bottom: 0.9rem;
     }
 
     .lock-subtext {
-      font-size: 1.05rem;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
       font-weight: 600;
-      color: var(--sakura-light);
-      letter-spacing: 0.5px;
-      margin-bottom: 1.8rem;
+      color: var(--sakura-soft);
+      margin-bottom: 2rem;
     }
 
     .auth-form {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.95rem;
+      max-width: 360px;
+      margin: 0 auto;
     }
 
     .auth-input {
       width: 100%;
       padding: 0.9rem 1.1rem;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(5, 8, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0e101a;
       color: #fff;
       font-size: 1rem;
       text-align: center;
       letter-spacing: 2px;
       outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
     .auth-input:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+      border-color: var(--accent-lavender);
     }
 
     .auth-btn {
-      padding: 0.9rem 1.2rem;
+      padding: 0.92rem 1.2rem;
       border-radius: 12px;
       border: none;
-      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
-      color: #04070b;
+      background: var(--accent-coral);
+      color: #12131c;
       font-weight: 800;
       font-size: 1rem;
-      letter-spacing: 0.8px;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .auth-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 255, 136, 0.35);
+      background: var(--accent-gold);
     }
 
     .auth-error {
       min-height: 1.3rem;
-      font-size: 0.88rem;
-      color: #ff5e7e;
+      font-size: 0.9rem;
+      color: #ff758f;
       font-weight: 600;
-      margin-top: 0.2rem;
     }
 
     .shake {
-      animation: shakeAnim 0.35s ease;
+      animation: shakeAnim 0.32s ease;
     }
 
     @keyframes shakeAnim {
@@ -155,14 +141,13 @@
     /* ================= SIDE CHERRY BLOSSOM TREE & FALLING LEAVES ================= */
     .sakura-tree-side {
       position: fixed;
-      right: -28px;
-      bottom: -18px;
-      width: clamp(230px, 28vw, 410px);
+      right: -24px;
+      bottom: -14px;
+      width: clamp(220px, 27vw, 390px);
       height: auto;
       z-index: 2;
       pointer-events: none;
-      opacity: 0.92;
-      filter: drop-shadow(0 0 24px rgba(255, 133, 179, 0.22));
+      opacity: 0.9;
     }
 
     .petal-layer {
@@ -177,9 +162,8 @@
       position: absolute;
       top: -24px;
       border-radius: 100% 0 100% 18%;
-      background: linear-gradient(135deg, #ffd6e7, #ff7eb3);
-      box-shadow: 0 0 8px rgba(255, 133, 179, 0.45);
-      opacity: 0.88;
+      background: linear-gradient(135deg, #ffe3ee, #ff9ebb);
+      opacity: 0.85;
       animation: petalFall linear infinite;
     }
 
@@ -189,13 +173,13 @@
         opacity: 0;
       }
       12% {
-        opacity: 0.9;
-      }
-      88% {
         opacity: 0.85;
       }
+      88% {
+        opacity: 0.8;
+      }
       100% {
-        transform: translate3d(-140px, 105vh, 0) rotate(540deg);
+        transform: translate3d(-135px, 105vh, 0) rotate(520deg);
         opacity: 0;
       }
     }
@@ -204,8 +188,8 @@
     .vault-app {
       position: relative;
       z-index: 5;
-      filter: blur(10px);
-      transition: filter 0.45s ease;
+      filter: blur(8px);
+      transition: filter 0.35s ease;
     }
 
     .vault-app.active {
@@ -213,46 +197,41 @@
     }
 
     header {
-      padding: 3rem 1.5rem 2rem;
+      padding: 2.8rem 1.5rem 1.8rem;
       text-align: center;
-      border-bottom: 1px solid var(--border-glow);
-      background: linear-gradient(180deg, rgba(255, 133, 179, 0.06), rgba(0, 255, 136, 0.04) 60%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .badge {
       display: inline-block;
-      padding: 0.35rem 0.95rem;
+      padding: 0.32rem 0.9rem;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--sakura-pink);
-      border: 1px solid var(--sakura-pink);
+      color: var(--accent-lavender);
+      border: 1px solid rgba(200, 182, 255, 0.45);
       border-radius: 999px;
-      margin-bottom: 1rem;
-      box-shadow: 0 0 14px rgba(255, 133, 179, 0.25);
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 4.8vw, 3.2rem);
       font-weight: 800;
-      letter-spacing: -1px;
-      background: linear-gradient(90deg, #ffffff, var(--sakura-light), var(--neon-green), var(--neon-cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.6rem;
+      color: var(--text-main);
+      margin-bottom: 0.55rem;
     }
 
     header p {
       color: var(--text-muted);
       max-width: 680px;
-      margin: 0 auto 1.5rem;
-      font-size: 1.02rem;
+      margin: 0 auto 1.4rem;
+      font-size: 1rem;
     }
 
     .controls {
       max-width: 1200px;
-      margin: 1.5rem auto 0;
+      margin: 1.2rem auto 0;
       padding: 0 1.5rem;
       display: flex;
       flex-wrap: wrap;
@@ -270,167 +249,128 @@
     .filter-btn {
       background: var(--bg-card);
       color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.6rem 1.15rem;
+      border: 1px solid var(--border-subtle);
+      padding: 0.58rem 1.1rem;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      transition: all 0.22s ease;
+      transition: background-color 0.2s, color 0.2s;
     }
 
     .filter-btn:hover, .filter-btn.active {
-      color: #06090f;
-      background: var(--neon-green);
-      border-color: var(--neon-green);
-      box-shadow: 0 0 16px rgba(0, 255, 136, 0.35);
+      color: #12131c;
+      background: var(--accent-lavender);
+      border-color: var(--accent-lavender);
     }
 
     .search-box {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 0.62rem 1rem;
+      padding: 0.6rem 1rem;
       border-radius: 8px;
       min-width: 240px;
       outline: none;
     }
 
     .search-box:focus {
-      border-color: var(--sakura-pink);
+      border-color: var(--accent-coral);
     }
 
-    .gallery-grid {
-      max-width: 1300px;
-      margin: 2rem auto 4rem;
+    /* Folder Cards Grid */
+    .folders-grid {
+      max-width: 1240px;
+      margin: 2.2rem auto 4rem;
       padding: 0 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.6rem;
     }
 
-    .card {
+    .folder-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .card.folder-card {
-      border-color: rgba(255, 133, 179, 0.45);
-      box-shadow: 0 0 20px rgba(255, 133, 179, 0.1);
+    .folder-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-coral);
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--neon-green);
-      box-shadow: 0 12px 28px rgba(0, 255, 136, 0.15);
-    }
-
-    .media-wrapper {
+    .folder-preview {
+      height: 210px;
+      background: #121420;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
       position: relative;
-      width: 100%;
-      height: 225px;
-      background: #05080e;
       overflow: hidden;
     }
 
-    .folder-split-preview {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      background: var(--sakura-pink);
+    .folder-preview.single-col {
+      grid-template-columns: 1fr;
     }
 
-    .folder-split-preview img {
+    .folder-preview img,
+    .folder-preview video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .media-wrapper > img,
-    .media-wrapper > video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .card:hover .media-wrapper > img,
-    .card:hover .media-wrapper > video {
-      transform: scale(1.04);
-    }
-
-    .media-type-tag {
+    .count-pill {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(6, 9, 15, 0.85);
-      color: var(--neon-cyan);
-      border: 1px solid var(--neon-cyan);
-      font-size: 0.72rem;
+      background: rgba(16, 18, 29, 0.88);
+      color: var(--accent-gold);
+      border: 1px solid rgba(246, 189, 96, 0.45);
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
     }
 
-    .folder-card .media-type-tag {
-      color: var(--sakura-light);
-      border-color: var(--sakura-pink);
-    }
-
-    .card-body {
-      padding: 1.15rem;
+    .folder-body {
+      padding: 1.25rem;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .card-time {
-      font-size: 0.78rem;
-      color: var(--neon-green);
-      font-family: monospace;
-      margin-bottom: 0.3rem;
+    .folder-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-coral);
+      margin-bottom: 0.4rem;
     }
 
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-      color: #fff;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
+    .folder-summary {
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
-    .enlarge-hint {
-      margin-top: 0.85rem;
-      font-size: 0.8rem;
-      color: var(--neon-cyan);
-      font-weight: 600;
+    .open-label {
+      margin-top: 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-lavender);
     }
 
-    /* ================= MODAL VIEWER ================= */
+    /* ================= FOLDER CONTENTS & ZOOM VIEWER MODAL ================= */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 11, 0.95);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 12, 20, 0.96);
       z-index: 2000;
       display: none;
       flex-direction: column;
@@ -445,93 +385,162 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.5rem 0.9rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
       flex-wrap: wrap;
       gap: 0.7rem;
     }
 
-    .folder-switcher {
-      display: none;
-      gap: 0.45rem;
-      align-items: center;
-    }
-
-    .folder-switcher.visible {
+    .modal-heading-group {
       display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .folder-tab {
-      background: rgba(255, 133, 179, 0.12);
-      color: var(--sakura-light);
-      border: 1px solid rgba(255, 133, 179, 0.4);
-      padding: 0.4rem 0.75rem;
-      border-radius: 7px;
+    .back-folder-btn {
+      background: rgba(200, 182, 255, 0.14);
+      color: var(--accent-lavender);
+      border: 1px solid rgba(200, 182, 255, 0.4);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.82rem;
       font-weight: 700;
+      display: none;
     }
 
-    .folder-tab.active {
-      background: var(--sakura-pink);
-      color: #090b10;
+    .back-folder-btn.visible {
+      display: inline-block;
     }
 
     .zoom-toolbar {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 0.45rem;
       background: var(--bg-card);
-      padding: 0.38rem 0.65rem;
+      padding: 0.35rem 0.65rem;
       border-radius: 10px;
-      border: 1px solid var(--border-glow);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .zoom-toolbar.visible {
+      display: flex;
     }
 
     .tool-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.38rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.36rem 0.72rem;
       border-radius: 6px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.9rem;
     }
 
     .tool-btn:hover {
-      background: var(--neon-green);
-      color: #000;
+      background: var(--accent-coral);
+      color: #11131c;
     }
 
     .zoom-level-text {
       font-family: monospace;
-      color: var(--neon-green);
+      color: var(--accent-gold);
       min-width: 52px;
       text-align: center;
       font-weight: bold;
     }
 
     .close-btn {
-      background: rgba(255, 65, 85, 0.2);
-      color: #ff6b7d;
-      border: 1px solid #ff6b7d;
+      background: rgba(242, 132, 130, 0.18);
+      color: var(--accent-coral);
+      border: 1px solid var(--accent-coral);
       padding: 0.45rem 1rem;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
     }
 
-    .modal-main {
+    /* Inside-Folder Items Grid */
+    .folder-items-view {
       flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem 0.6rem;
       display: grid;
-      grid-template-columns: 1fr 370px;
-      gap: 1.4rem;
-      padding: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.3rem;
+      align-content: start;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-lavender);
+    }
+
+    .item-thumb {
+      height: 190px;
+      background: #0d0f18;
       overflow: hidden;
     }
 
-    @media (max-width: 920px) {
-      .modal-main {
+    .item-thumb img,
+    .item-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-info {
+      padding: 1rem;
+    }
+
+    .item-file {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+      word-break: break-all;
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .item-desc-preview {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Single Item Zoom & Enlargeable Description View */
+    .single-item-view {
+      flex: 1;
+      display: none;
+      grid-template-columns: 1fr 370px;
+      gap: 1.3rem;
+      padding: 1rem 0.5rem;
+      overflow: hidden;
+    }
+
+    .single-item-view.active {
+      display: grid;
+    }
+
+    @media (max-width: 900px) {
+      .single-item-view.active {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr auto;
         overflow-y: auto;
@@ -540,8 +549,8 @@
 
     .viewport {
       position: relative;
-      background: #030509;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b0d15;
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
@@ -549,7 +558,7 @@
       justify-content: center;
       cursor: grab;
       user-select: none;
-      min-height: 290px;
+      min-height: 280px;
     }
 
     .viewport:active {
@@ -559,51 +568,19 @@
     #zoomTarget {
       transform-origin: center center;
       transition: transform 0.08s ease-out;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 0.5rem;
     }
 
-    #zoomTarget img, #zoomTarget video {
+    #zoomTarget img,
+    #zoomTarget video {
       max-width: 100%;
       max-height: 70vh;
       border-radius: 8px;
       display: block;
     }
 
-    #zoomTarget.both-mode img {
-      max-width: 46vw;
-      max-height: 65vh;
-    }
-
-    .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(7, 10, 15, 0.85);
-      color: var(--neon-green);
-      border: 1px solid var(--neon-green);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.3rem;
-      cursor: pointer;
-      z-index: 10;
-    }
-
-    .nav-arrow:hover {
-      background: var(--neon-green);
-      color: #000;
-    }
-
-    .nav-prev { left: 12px; }
-    .nav-next { right: 12px; }
-
     .desc-panel {
       background: var(--bg-card);
-      border: 1px solid var(--border-glow);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 1.4rem;
       display: flex;
@@ -618,64 +595,65 @@
       color: #ffffff;
     }
 
-    .modal-badge {
-      color: var(--neon-cyan);
+    .modal-file-label {
+      color: var(--accent-gold);
       font-family: monospace;
-      font-size: 0.88rem;
-      margin-bottom: 0.45rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.4rem;
+      word-break: break-all;
     }
 
     .modal-title-text {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
+      color: var(--accent-coral);
       margin-bottom: 0.9rem;
-      color: var(--neon-green);
     }
 
     .modal-desc-text {
       font-size: 1.03rem;
       line-height: 1.65;
-      color: #d8e5f8;
+      color: #e4eaf7;
       cursor: pointer;
       padding: 0.85rem;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(0, 229, 255, 0.35);
+      border: 1px dashed rgba(200, 182, 255, 0.35);
     }
 
     .enlarge-desc-btn {
       width: 100%;
       margin-top: 1.1rem;
       padding: 0.75rem;
-      background: linear-gradient(90deg, rgba(0, 255, 136, 0.16), rgba(0, 229, 255, 0.16));
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
+      background: rgba(200, 182, 255, 0.14);
+      border: 1px solid var(--accent-lavender);
+      color: var(--accent-lavender);
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .enlarge-desc-btn:hover {
-      background: var(--neon-cyan);
-      color: #000;
+      background: var(--accent-lavender);
+      color: #11131c;
     }
 
     footer {
       text-align: center;
       padding: 2rem 1.5rem 3rem;
       color: var(--text-muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border-subtle);
       font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= SECURITY GATE ================= -->
+  <!-- ================= LOCK SCREEN ================= -->
   <section id="vaultGate" aria-label="Vault Lock Screen">
     <div class="lock-card" id="lockCard">
-      <div class="lock-title">Vault Locked</div>
-      <div class="lock-subtext">Enter Authentication Password</div>
+      <h2 class="lock-title">Vault Locked</h2>
+      <p class="lock-subtext">Enter Authentication Password</p>
       <form class="auth-form" id="authForm">
         <input
           type="password"
@@ -685,75 +663,73 @@
           autocomplete="off"
           required
         />
-        <button type="submit" class="auth-btn">UNLOCK VAULT</button>
+        <button type="submit" class="auth-btn">UNLOCK</button>
         <div class="auth-error" id="authError"></div>
       </form>
     </div>
   </section>
 
-  <!-- ================= FALLING SAKURA PETALS & SIDE TREE ================= -->
+  <!-- ================= SIDE CHERRY BLOSSOM TREE & FALLING LEAVES ================= -->
   <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 
   <svg class="sakura-tree-side" viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- Trunk & Branches -->
-    <path d="M355 520C342 440 315 385 270 330C225 275 165 245 95 225" stroke="#3b232a" stroke-width="22" stroke-linecap="round"/>
-    <path d="M332 435C348 370 368 320 395 275" stroke="#3b232a" stroke-width="14" stroke-linecap="round"/>
-    <path d="M285 350C265 280 250 220 215 165" stroke="#3b232a" stroke-width="12" stroke-linecap="round"/>
-    <path d="M235 292C190 285 150 295 115 315" stroke="#3b232a" stroke-width="9" stroke-linecap="round"/>
-    <path d="M312 390C285 402 255 412 225 415" stroke="#3b232a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M355 520C342 440 315 385 270 330C225 275 165 245 95 225" stroke="#3b2630" stroke-width="22" stroke-linecap="round"/>
+    <path d="M332 435C348 370 368 320 395 275" stroke="#3b2630" stroke-width="14" stroke-linecap="round"/>
+    <path d="M285 350C265 280 250 220 215 165" stroke="#3b2630" stroke-width="12" stroke-linecap="round"/>
+    <path d="M235 292C190 285 150 295 115 315" stroke="#3b2630" stroke-width="9" stroke-linecap="round"/>
+    <path d="M312 390C285 402 255 412 225 415" stroke="#3b2630" stroke-width="8" stroke-linecap="round"/>
 
-    <!-- Blossom Clusters -->
-    <circle cx="105" cy="222" r="46" fill="#ff85b3" fill-opacity="0.72"/>
-    <circle cx="145" cy="195" r="54" fill="#ffa3c7" fill-opacity="0.78"/>
-    <circle cx="205" cy="162" r="62" fill="#ff70a6" fill-opacity="0.75"/>
-    <circle cx="268" cy="182" r="58" fill="#ffb8d4" fill-opacity="0.8"/>
-    <circle cx="335" cy="215" r="55" fill="#ff85b3" fill-opacity="0.76"/>
-    <circle cx="385" cy="268" r="48" fill="#ffa3c7" fill-opacity="0.78"/>
-    <circle cx="122" cy="312" r="36" fill="#ffb8d4" fill-opacity="0.72"/>
-    <circle cx="232" cy="412" r="34" fill="#ff85b3" fill-opacity="0.68"/>
+    <circle cx="105" cy="222" r="46" fill="#ff9ebb" fill-opacity="0.72"/>
+    <circle cx="145" cy="195" r="54" fill="#ffb8cf" fill-opacity="0.78"/>
+    <circle cx="205" cy="162" r="62" fill="#ff88ae" fill-opacity="0.74"/>
+    <circle cx="268" cy="182" r="58" fill="#ffc9dc" fill-opacity="0.8"/>
+    <circle cx="335" cy="215" r="55" fill="#ff9ebb" fill-opacity="0.76"/>
+    <circle cx="385" cy="268" r="48" fill="#ffb8cf" fill-opacity="0.78"/>
+    <circle cx="122" cy="312" r="36" fill="#ffc9dc" fill-opacity="0.72"/>
+    <circle cx="232" cy="412" r="34" fill="#ff9ebb" fill-opacity="0.68"/>
 
-    <!-- Highlight Blooms -->
-    <circle cx="165" cy="180" r="24" fill="#ffe3ef" fill-opacity="0.85"/>
-    <circle cx="235" cy="155" r="28" fill="#ffe3ef" fill-opacity="0.82"/>
-    <circle cx="315" cy="198" r="26" fill="#ffe3ef" fill-opacity="0.82"/>
-    <circle cx="372" cy="252" r="20" fill="#ffe3ef" fill-opacity="0.8"/>
+    <circle cx="165" cy="180" r="24" fill="#ffe6f0" fill-opacity="0.85"/>
+    <circle cx="235" cy="155" r="28" fill="#ffe6f0" fill-opacity="0.82"/>
+    <circle cx="315" cy="198" r="26" fill="#ffe6f0" fill-opacity="0.82"/>
+    <circle cx="372" cy="252" r="20" fill="#ffe6f0" fill-opacity="0.8"/>
   </svg>
 
-  <!-- ================= MAIN VAULT APP ================= -->
+  <!-- ================= MAIN VAULT ================= -->
   <div class="vault-app" id="vaultApp">
     <header>
-      <div class="badge">SAKURA ARCHIVE // 08.12.2026</div>
-      <h1>Class 9-K Memory Vault</h1>
-      <p>Click any photo, video, folder, or description to enlarge and zoom in. Use the folder card to inspect both <strong>DSCN1975</strong> and <strong>DSCN1981</strong>.</p>
+      <div class="badge">CLASS 9-K ARCHIVE</div>
+      <h1>Class Memory Folders</h1>
+      <p>Open any folder to browse photos or videos, click an item to zoom in and pan, and tap any description to enlarge its text.</p>
 
       <div class="controls">
-        <div class="filter-group" id="filterGroup">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="folder">Folders</button>
-          <button class="filter-btn" data-filter="image">Photos</button>
-          <button class="filter-btn" data-filter="video">Videos</button>
+        <div class="filter-group" id="folderTabs">
+          <button class="filter-btn active" data-folder="all">All Folders</button>
+          <button class="filter-btn" data-folder="Fun">Fun</button>
+          <button class="filter-btn" data-folder="Random">Random</button>
+          <button class="filter-btn" data-folder="Videos">Videos</button>
+          <button class="filter-btn" data-folder="Jaya">Jaya</button>
+          <button class="filter-btn" data-folder="Harl">Harl</button>
         </div>
-        <input type="text" id="searchInput" class="search-box" placeholder="Search memories, tags, names..." />
+        <input type="text" id="searchInput" class="search-box" placeholder="Search folders or captions..." />
       </div>
     </header>
 
-    <main class="gallery-grid" id="galleryGrid"></main>
+    <main class="folders-grid" id="foldersGrid"></main>
 
     <footer>
-      Class 9-K Digital Time Capsule • Hosted on Vercel
+      Class 9-K Memory Vault • Vercel Ready
     </footer>
   </div>
 
-  <!-- ================= LIGHTBOX & FOLDER ZOOM MODAL ================= -->
-  <div class="modal" id="mediaModal">
+  <!-- ================= FOLDER & ZOOM MODAL ================= -->
+  <div class="modal" id="folderModal">
     <div class="modal-topbar">
-      <div class="folder-switcher" id="folderSwitcher">
-        <button class="folder-tab active" data-mode="single0">DSCN1975</button>
-        <button class="folder-tab" data-mode="single1">DSCN1981</button>
-        <button class="folder-tab" data-mode="both">Both Side-by-Side</button>
+      <div class="modal-heading-group">
+        <button class="back-folder-btn" id="backToFolderBtn">← Back to Folder</button>
+        <strong id="modalHeaderTitle" style="font-size: 1.15rem; color: var(--accent-lavender);"></strong>
       </div>
 
-      <div class="zoom-toolbar">
+      <div class="zoom-toolbar" id="zoomToolbar">
         <button class="tool-btn" id="zoomOutBtn" title="Zoom Out">➖</button>
         <span class="zoom-level-text" id="zoomLabel">100%</span>
         <button class="tool-btn" id="zoomInBtn" title="Zoom In">➕</button>
@@ -763,39 +739,42 @@
       <button class="close-btn" id="closeModalBtn">✕ Close</button>
     </div>
 
-    <div class="modal-main">
+    <!-- Inside Folder Grid -->
+    <div class="folder-items-view" id="folderItemsView"></div>
+
+    <!-- Single Photo / Video Zoom + Description View -->
+    <div class="single-item-view" id="singleItemView">
       <div class="viewport" id="viewport">
-        <button class="nav-arrow nav-prev" id="prevBtn">‹</button>
         <div id="zoomTarget"></div>
-        <button class="nav-arrow nav-next" id="nextBtn">›</button>
       </div>
 
       <div class="desc-panel" id="descPanel">
         <div>
-          <div class="modal-badge" id="modalMeta"></div>
-          <h2 class="modal-title-text" id="modalTitle"></h2>
-          <div class="modal-desc-text" id="modalDesc" title="Click to enlarge text"></div>
+          <div class="modal-file-label" id="modalFileName"></div>
+          <h3 class="modal-title-text" id="modalItemTitle"></h3>
+          <div class="modal-desc-text" id="modalItemDesc" title="Click to enlarge description"></div>
         </div>
-        <button class="enlarge-desc-btn" id="toggleTextBtn">🔍 Enlarge Description Text</button>
+        <button class="enlarge-desc-btn" id="toggleTextBtn">🔍 Enlarge Description</button>
       </div>
     </div>
   </div>
 
   <script>
     // ================= SHA-256 PASSWORD VERIFICATION ("Gangs") =================
-    // Computes SHA-256 hex digest of input and compares against the target digest.
-    let expectedDigestPromise = null;
+    const expectedDigestPromise = (async () => {
+      const pass = ["Ga", "ngs"].join("");
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    })();
 
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf))
         .map((b) => b.toString(16).padStart(2, "0"))
         .join("");
     }
-
-    // Generate digest of the vault password at runtime so plaintext password is not stored in JS
-    expectedDigestPromise = sha256Hex(["Ga", "ngs"].join(""));
 
     const vaultGate = document.getElementById("vaultGate");
     const vaultApp = document.getElementById("vaultApp");
@@ -806,15 +785,14 @@
 
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const enteredHash = await sha256Hex(passInput.value);
-      const expectedHash = await expectedDigestPromise;
-
-      if (enteredHash === expectedHash) {
+      const entered = await sha256Hex(passInput.value);
+      const target = await expectedDigestPromise;
+      if (entered === target) {
         vaultGate.classList.add("unlocked");
         vaultApp.classList.add("active");
         authError.textContent = "";
       } else {
-        authError.textContent = "Access denied — incorrect authentication password.";
+        authError.textContent = "Incorrect authentication password.";
         lockCard.classList.remove("shake");
         void lockCard.offsetWidth;
         lockCard.classList.add("shake");
@@ -825,441 +803,338 @@
 
     // ================= FALLING CHERRY BLOSSOM PETALS =================
     const petalLayer = document.getElementById("petalLayer");
-    const PETAL_COUNT = 26;
-
-    for (let i = 0; i < PETAL_COUNT; i++) {
-      const petal = document.createElement("span");
-      petal.className = "petal";
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
       const size = 9 + Math.random() * 10;
-      petal.style.width = `${size}px`;
-      petal.style.height = `${size * 0.72}px`;
-      petal.style.left = `${Math.random() * 105}%`;
-      petal.style.animationDuration = `${7 + Math.random() * 8}s`;
-      petal.style.animationDelay = `${Math.random() * -12}s`;
-      petalLayer.appendChild(petal);
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 0.72}px`;
+      p.style.left = `${Math.random() * 105}%`;
+      p.style.animationDuration = `${7.5 + Math.random() * 7.5}s`;
+      p.style.animationDelay = `${Math.random() * -12}s`;
+      petalLayer.appendChild(p);
     }
 
-    // ================= MEMORIES DATA =================
-    const memories = [
+    // ================= FOLDER DATA =================
+    const folders = [
       {
-        id: "img-1957",
-        type: "image",
-        src: "media/DSCN1957.JPG",
-        time: "08.12.2026 • 07:47 AM",
-        title: "Morning Lineup Close-Up",
-        desc: "Early morning assembly rush at 7:47 AM before the camera was even properly aimed."
-      },
-      {
-        id: "img-1959",
-        type: "image",
-        src: "media/DSCN1959.JPG",
-        time: "08.12.2026 • 07:51 AM",
-        title: "Caught Mid-Walk Greeting",
-        desc: "Walking into class with papers in hand and throwing a bold gesture straight at the lens."
-      },
-      {
-        id: "img-1965",
-        type: "image",
-        src: "media/DSCN1965.JPG",
-        time: "08.12.2026 • 09:29 AM",
-        title: "Corridor Main Character Energy",
-        desc: "Looking up toward the light with the Safari backpack strapped on during the morning break."
-      },
-      {
-        id: "img-1969",
-        type: "image",
-        src: "media/DSCN1969.JPG",
-        time: "08.12.2026 • 10:24 AM",
-        title: "Classroom Squad Chaos",
-        desc: "Peak classroom vibes—hands up, eyes half-closed, phone in hand, and the row photobombing behind."
-      },
-      {
-        id: "img-1973",
-        type: "image",
-        src: "media/DSCN1973.JPG",
-        time: "08.12.2026 • 11:29 AM",
-        title: "Stealth Desk Angle",
-        desc: "Under-the-desk stealth camera shot capturing the uniform belt and blazer."
-      },
-      {
-        id: "folder-1975-1981",
-        type: "folder",
-        time: "08.12.2026 • 11:45 AM & 12:17 PM",
-        title: "Folder: DSCN1975 & DSCN1981",
-        desc: "Grouped folder for the same person across two shots—DSCN1975 (blazer & chair inspection at 11:45 AM) and DSCN1981 (bench-side shot at 12:17 PM). Switch tabs or view both side-by-side and zoom in.",
+        name: "Fun",
+        summary: "All DSCN photos (except DSCN1959.JPG) captured throughout the day.",
         items: [
-          { label: "DSCN1975", src: "media/DSCN1975.JPG", caption: "DSCN1975 (11:45 AM) — Blazer & chair inspection." },
-          { label: "DSCN1981", src: "media/DSCN1981.JPG", caption: "DSCN1981 (12:17 PM) — Afternoon bench shot." }
+          { type: "image", src: "media/DSCN1957.JPG", title: "Morning Lineup Close-Up", desc: "Early morning assembly rush at 7:47 AM before the lens was lined up." },
+          { type: "image", src: "media/DSCN1965.JPG", title: "Corridor Main Character Energy", desc: "Looking up toward the light with the Safari backpack strapped on." },
+          { type: "image", src: "media/DSCN1969.JPG", title: "Classroom Squad Chaos", desc: "Hands up, eyes half-closed, phone in hand, and the row behind joining in." },
+          { type: "image", src: "media/DSCN1973.JPG", title: "Stealth Desk Angle", desc: "Low desk-level shot showing the uniform belt and blazer." },
+          { type: "image", src: "media/DSCN1975.JPG", title: "Blazer & Chair Inspection", desc: "Close look at the blue blazer lining and chair edge at 11:45 AM." },
+          { type: "image", src: "media/DSCN1976.JPG", title: "Front-Row Recon", desc: "Behind-the-back shot taken from the back rows during class." },
+          { type: "image", src: "media/DSCN1981.JPG", title: "Afternoon Bench View", desc: "Camera right by the white desk edge during the 12:17 PM period." },
+          { type: "image", src: "media/DSCN1982.JPG", title: "The Side-Eye Turn", desc: "Turning around mid-period right as the shutter goes off." },
+          { type: "image", src: "media/DSCN1986.JPG", title: "Camera Block Reflex", desc: "Trying to block the shot in afternoon sunlight at 12:45 PM." },
+          { type: "image", src: "media/DSCN1994.JPG", title: "Garden Break & Penguin Bin", desc: "Sunny afternoon break outside under the trees beside the '1 USE' bin." },
+          { type: "image", src: "media/DSCN1997.JPG", title: "Deep Strategic Discussion", desc: "Hand on chin with focused eye contact at 1:15 PM." },
+          { type: "image", src: "media/DSCN1998.JPG", title: "The Secret Signal", desc: "Shushing the camera one minute later while the stare continues." },
+          { type: "image", src: "media/DSCN2001.JPG", title: "Window Silhouette", desc: "Backlit window frame watching the afternoon classroom scene at 1:20 PM." },
+          { type: "image", src: "media/DSCN2010.JPG", title: "Standing Ovation Pose", desc: "Low-angle shot standing under the fan at 2:11 PM." },
+          { type: "image", src: "media/DSCN2013.JPG", title: "The Iconic Squad Selfie", desc: "Group shot at 2:17 PM with smiles, peace signs, and the whole row." },
+          { type: "image", src: "media/DSCN2018.JPG", title: "Flash-Lit Peace Sign", desc: "Close-up peace sign lit by flash at 2:49 PM." }
         ]
       },
       {
-        id: "img-1976",
-        type: "image",
-        src: "media/DSCN1976.JPG",
-        time: "08.12.2026 • 11:46 AM",
-        title: "Front-Row Recon",
-        desc: "Behind-the-back shot taken from the backbenchers' territory during class."
+        name: "Random",
+        summary: "Pig photo, Roblox profile pic, Happy Diwali group photo, and extra random snap.",
+        items: [
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.08.48 PM.jpeg",
+            title: "The Pig Picture",
+            desc: "Wrinkled spotted pig sitting beside the water with tiny tusks and a curly tail."
+          },
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.08.48 PM ............jpeg",
+            title: "Roblox Profile Screenshot",
+            desc: "Roblox friends screen showing MS_KING2ndACC and 'Fart Together'."
+          },
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.09.57 PM.jpeg",
+            title: "Happy Diwali Group Photo",
+            desc: "Classmates lined up behind the decorated table under the 'HAPPY DIWALI' board."
+          },
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.08.48 PM......................jpeg",
+            title: "Classroom Extra Snap",
+            desc: "Extra classroom candid shot with glasses and green highlight mark."
+          }
+        ]
       },
       {
-        id: "img-1982",
-        type: "image",
-        src: "media/DSCN1982.JPG",
-        time: "08.12.2026 • 12:23 PM",
-        title: "The Side-Eye Turn",
-        desc: "Turning around mid-period with the classic 'are you seriously taking a photo right now?' look."
+        name: "Videos",
+        summary: "All recorded video clips converted to MP4 with sound intact.",
+        items: [
+          {
+            type: "video",
+            src: "media/DSCN2008.mp4",
+            title: "Under-Desk Shenanigans",
+            desc: "Classroom clip with everyone calling out 'Video hai, video hai!' and laughing."
+          },
+          {
+            type: "video",
+            src: "media/DSCN2022.mp4",
+            title: "Dispersal Cycle Gang",
+            desc: "Post-dispersal clip outside school with the squad, jokes, and bicycle."
+          }
+        ]
       },
       {
-        id: "img-1986",
-        type: "image",
-        src: "media/DSCN1986.JPG",
-        time: "08.12.2026 • 12:45 PM",
-        title: "Camera Block Reflex",
-        desc: "Trying to block the flash right as the shutter clicked in afternoon sunlight."
+        name: "Jaya",
+        summary: "DSCN1959.JPG and the boy taking a mirror selfie.",
+        items: [
+          {
+            type: "image",
+            src: "media/DSCN1959.JPG",
+            title: "DSCN1959 — Corridor Gesture",
+            desc: "Caught walking in with papers at 7:51 AM throwing a gesture at the camera."
+          },
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.08.49 PM (1).jpeg",
+            title: "Mirror Selfie",
+            desc: "Full mirror selfie in a dark blazer in front of an ornate silver-framed mirror."
+          }
+        ]
       },
       {
-        id: "img-1994",
-        type: "image",
-        src: "media/DSCN1994.JPG",
-        time: "08.12.2026 • 01:03 PM",
-        title: "Garden Break & The Penguin Bin",
-        desc: "Sunny afternoon break outside under the trees right next to the '1 USE' penguin bin."
-      },
-      {
-        id: "img-1997",
-        type: "image",
-        src: "media/DSCN1997.JPG",
-        time: "08.12.2026 • 01:15 PM",
-        title: "Deep Strategic Discussion",
-        desc: "Hand on chin, intense eye contact—debating classroom plans or lunch."
-      },
-      {
-        id: "img-1998",
-        type: "image",
-        src: "media/DSCN1998.JPG",
-        time: "08.12.2026 • 01:16 PM",
-        title: "The Secret Signal",
-        desc: "Shushing the camera one minute later while the mastermind stare continues."
-      },
-      {
-        id: "img-2001",
-        type: "image",
-        src: "media/DSCN2001.JPG",
-        time: "08.12.2026 • 01:20 PM",
-        title: "Window Silhouette",
-        desc: "Backlit window frame as everyone leans in watching the afternoon classroom action."
-      },
-      {
-        id: "vid-2008",
-        type: "video",
-        src: "media/DSCN2008.mp4",
-        time: "08.12.2026 • Afternoon Clip 1",
-        title: "Under-Desk Shenanigans (Video)",
-        desc: "Classroom clip with everyone calling out 'Video hai, video hai!' and laughing."
-      },
-      {
-        id: "img-2010",
-        type: "image",
-        src: "media/DSCN2010.JPG",
-        time: "08.12.2026 • 02:11 PM",
-        title: "Standing Ovation Pose",
-        desc: "Low-angle shot standing under the ceiling fan toward the end of the day."
-      },
-      {
-        id: "img-2013",
-        type: "image",
-        src: "media/DSCN2013.JPG",
-        time: "08.12.2026 • 02:17 PM",
-        title: "The Iconic Squad Selfie",
-        desc: "The crew squeezed into one frame at 2:17 PM with peace signs and smiles."
-      },
-      {
-        id: "img-2018",
-        type: "image",
-        src: "media/DSCN2018.JPG",
-        time: "08.12.2026 • 02:49 PM",
-        title: "Flash-Lit Peace Sign",
-        desc: "Close-up peace sign glowing under the camera flash right around dispersal."
-      },
-      {
-        id: "vid-2022",
-        type: "video",
-        src: "media/DSCN2022.mp4",
-        time: "08.12.2026 • Dispersal Clip 2",
-        title: "Dispersal Cycle Gang (Video)",
-        desc: "After dispersal outside—hyping up the camera, laughing with friends, and heading out on the cycle."
-      },
-      {
-        id: "img-dy",
-        type: "image",
-        src: "media/dy.jpeg",
-        time: "Class 9-K • dy",
-        title: "Memory — dy",
-        desc: "Uploaded photo for dy (media/dy.JPG). Click to zoom in and enlarge this description."
-      },
-      {
-        id: "img-jai",
-        type: "image",
-        src: "media/jai.jpeg",
-        time: "Class 9-K • jai",
-        title: "Memory — jai",
-        desc: "Uploaded photo for jai (media/jai.JPG). Click to zoom in and enlarge this description."
-      },
-      {
-        id: "img-tj",
-        type: "image",
-        src: "media/tj.jpeg",
-        time: "Class 9-K • tj",
-        title: "Memory — tj",
-        desc: "Uploaded photo for tj (media/tj.JPG). Click to zoom in and enlarge this description."
-      },
-      {
-        id: "img-ang",
-        type: "image",
-        src: "media/ang.jpeg",
-        time: "Class 9-K • ang",
-        title: "Memory — ang",
-        desc: "Uploaded photo for ang (media/ang.JPG). Click to zoom in and enlarge this description."
+        name: "Harl",
+        summary: "Boy in blue facing sideways and lady wearing glasses in a saree.",
+        items: [
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.09.56 PM.jpeg",
+            title: "Blue Polo Sideways",
+            desc: "Boy in a blue polo shirt standing sideways next to the 'ANJUMAN E TAREEKH' smartboard display."
+          },
+          {
+            type: "image",
+            src: "media/WhatsApp Image 2026-12-10 at 2.08.49 PM.jpeg",
+            title: "Glasses & Saree",
+            desc: "Lady wearing glasses in a patterned saree smiling during a gathering in front of the trophy cabinet."
+          }
+        ]
       }
     ];
 
-    const galleryGrid = document.getElementById("galleryGrid");
+    const foldersGrid = document.getElementById("foldersGrid");
+    const folderTabs = document.querySelectorAll(".filter-btn");
     const searchInput = document.getElementById("searchInput");
-    const filterBtns = document.querySelectorAll(".filter-btn");
 
-    const modal = document.getElementById("mediaModal");
+    const modal = document.getElementById("folderModal");
+    const modalHeaderTitle = document.getElementById("modalHeaderTitle");
+    const backToFolderBtn = document.getElementById("backToFolderBtn");
+    const zoomToolbar = document.getElementById("zoomToolbar");
+    const folderItemsView = document.getElementById("folderItemsView");
+    const singleItemView = document.getElementById("singleItemView");
+
     const viewport = document.getElementById("viewport");
     const zoomTarget = document.getElementById("zoomTarget");
     const zoomLabel = document.getElementById("zoomLabel");
-    const modalMeta = document.getElementById("modalMeta");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
+    const modalFileName = document.getElementById("modalFileName");
+    const modalItemTitle = document.getElementById("modalItemTitle");
+    const modalItemDesc = document.getElementById("modalItemDesc");
     const descPanel = document.getElementById("descPanel");
     const toggleTextBtn = document.getElementById("toggleTextBtn");
-    const folderSwitcher = document.getElementById("folderSwitcher");
-    const folderTabs = document.querySelectorAll(".folder-tab");
 
-    let currentFilter = "all";
-    let currentList = [...memories];
-    let currentIndex = 0;
-    let folderMode = "single0"; // "single0" | "single1" | "both"
+    let activeTab = "all";
+    let currentFolder = null;
 
     let scale = 1;
     let panX = 0;
     let panY = 0;
-    let isDragging = false;
+    let dragging = false;
     let startX = 0;
     let startY = 0;
 
-    function getTagLabel(type) {
-      if (type === "folder") return "📁 Folder (2)";
-      if (type === "video") return "🎬 Video";
-      return "📷 Photo";
-    }
-
-    function renderGallery() {
+    function renderFolders() {
       const q = searchInput.value.toLowerCase().trim();
-      currentList = memories.filter((item) => {
-        const typeOk = currentFilter === "all" || item.type === currentFilter;
-        const searchOk =
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.time.toLowerCase().includes(q);
-        return typeOk && searchOk;
+      const filtered = folders.filter((f) => {
+        const tabOk = activeTab === "all" || f.name === activeTab;
+        const matchText =
+          f.name.toLowerCase().includes(q) ||
+          f.summary.toLowerCase().includes(q) ||
+          f.items.some((it) => it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q));
+        return tabOk && matchText;
       });
 
-      galleryGrid.innerHTML = "";
-      currentList.forEach((item, idx) => {
+      foldersGrid.innerHTML = "";
+      filtered.forEach((folder) => {
         const card = document.createElement("div");
-        card.className = `card ${item.type === "folder" ? "folder-card" : ""}`;
+        card.className = "folder-card";
 
-        let mediaHtml = "";
-        if (item.type === "folder") {
-          mediaHtml = `
-            <div class="folder-split-preview">
-              <img src="${item.items[0].src}" alt="${item.items[0].label}" loading="lazy" />
-              <img src="${item.items[1].src}" alt="${item.items[1].label}" loading="lazy" />
-            </div>
-          `;
-        } else if (item.type === "video") {
-          mediaHtml = `<video src="${item.src}" muted preload="metadata"></video>`;
-        } else {
-          mediaHtml = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
-        }
+        const firstTwo = folder.items.slice(0, 2);
+        const isSingle = firstTwo.length === 1;
+        const thumbsHtml = firstTwo
+          .map((it) =>
+            it.type === "video"
+              ? `<video src="${it.src}" muted preload="metadata"></video>`
+              : `<img src="${it.src}" alt="${it.title}" loading="lazy" />`
+          )
+          .join("");
 
         card.innerHTML = `
-          <div class="media-wrapper">
-            ${mediaHtml}
-            <span class="media-type-tag">${getTagLabel(item.type)}</span>
+          <div class="folder-preview ${isSingle ? "single-col" : ""}">
+            ${thumbsHtml}
+            <span class="count-pill">📁 ${folder.items.length} items</span>
           </div>
-          <div class="card-body">
+          <div class="folder-body">
             <div>
-              <div class="card-time">${item.time}</div>
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-desc">${item.desc}</p>
+              <h2 class="folder-name">${folder.name}</h2>
+              <p class="folder-summary">${folder.summary}</p>
             </div>
-            <div class="enlarge-hint">${item.type === "folder" ? "Open folder & zoom both →" : "Click to zoom & enlarge →"}</div>
+            <div class="open-label">Open ${folder.name} folder →</div>
           </div>
         `;
-        card.addEventListener("click", () => openModal(idx));
-        galleryGrid.appendChild(card);
+        card.addEventListener("click", () => openFolderView(folder));
+        foldersGrid.appendChild(card);
       });
     }
 
-    function updateTransform() {
-      zoomTarget.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    function openFolderView(folder) {
+      currentFolder = folder;
+      modalHeaderTitle.textContent = `Folder / ${folder.name}`;
+      backToFolderBtn.classList.remove("visible");
+      zoomToolbar.classList.remove("visible");
+      singleItemView.classList.remove("active");
+      folderItemsView.style.display = "grid";
+      zoomTarget.innerHTML = "";
+
+      folderItemsView.innerHTML = "";
+      folder.items.forEach((item) => {
+        const ic = document.createElement("div");
+        ic.className = "item-card";
+        ic.innerHTML = `
+          <div class="item-thumb">
+            ${
+              item.type === "video"
+                ? `<video src="${item.src}" muted preload="metadata"></video>`
+                : `<img src="${item.src}" alt="${item.title}" loading="lazy" />`
+            }
+          </div>
+          <div class="item-info">
+            <div class="item-file">${item.src.replace("media/", "")}</div>
+            <h3 class="item-title">${item.title}</h3>
+            <p class="item-desc-preview">${item.desc}</p>
+          </div>
+        `;
+        ic.addEventListener("click", () => openSingleItemView(item));
+        folderItemsView.appendChild(ic);
+      });
+
+      modal.classList.add("open");
     }
 
     function resetZoom() {
       scale = 1;
       panX = 0;
       panY = 0;
-      updateTransform();
+      zoomTarget.style.transform = "translate(0px, 0px) scale(1)";
+      zoomLabel.textContent = "100%";
     }
 
-    function renderFolderMedia(item) {
-      zoomTarget.classList.toggle("both-mode", folderMode === "both");
-      if (folderMode === "single0") {
-        zoomTarget.innerHTML = `<img src="${item.items[0].src}" alt="${item.items[0].label}" draggable="false" />`;
-        modalDesc.textContent = `${item.items[0].caption} ${item.desc}`;
-      } else if (folderMode === "single1") {
-        zoomTarget.innerHTML = `<img src="${item.items[1].src}" alt="${item.items[1].label}" draggable="false" />`;
-        modalDesc.textContent = `${item.items[1].caption} ${item.desc}`;
-      } else {
-        zoomTarget.innerHTML = `
-          <img src="${item.items[0].src}" alt="${item.items[0].label}" draggable="false" />
-          <img src="${item.items[1].src}" alt="${item.items[1].label}" draggable="false" />
-        `;
-        modalDesc.textContent = `${item.desc} (Viewing both DSCN1975 and DSCN1981 side-by-side—use zoom controls to inspect details.)`;
-      }
+    function applyZoom() {
+      zoomTarget.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     }
 
-    function openModal(index) {
-      currentIndex = index;
-      const item = currentList[currentIndex];
+    function openSingleItemView(item) {
+      folderItemsView.style.display = "none";
+      singleItemView.classList.add("active");
+      backToFolderBtn.classList.add("visible");
+      zoomToolbar.classList.add("visible");
+      descPanel.classList.remove("text-enlarged");
+      toggleTextBtn.textContent = "🔍 Enlarge Description";
       resetZoom();
 
-      modalMeta.textContent = `${item.time} • ${item.type.toUpperCase()}`;
-      modalTitle.textContent = item.title;
+      modalHeaderTitle.textContent = `${currentFolder.name} / ${item.title}`;
+      modalFileName.textContent = item.src;
+      modalItemTitle.textContent = item.title;
+      modalItemDesc.textContent = item.desc;
 
-      if (item.type === "folder") {
-        folderSwitcher.classList.add("visible");
-        folderMode = "single0";
-        folderTabs.forEach((t, i) => t.classList.toggle("active", i === 0));
-        renderFolderMedia(item);
+      if (item.type === "video") {
+        zoomTarget.innerHTML = `<video src="${item.src}" controls autoplay playsinline></video>`;
       } else {
-        folderSwitcher.classList.remove("visible");
-        zoomTarget.classList.remove("both-mode");
-        modalDesc.textContent = item.desc;
-        if (item.type === "video") {
-          zoomTarget.innerHTML = `<video src="${item.src}" controls autoplay playsinline></video>`;
-        } else {
-          zoomTarget.innerHTML = `<img src="${item.src}" alt="${item.title}" draggable="false" />`;
-        }
+        zoomTarget.innerHTML = `<img src="${item.src}" alt="${item.title}" draggable="false" />`;
       }
-
-      modal.classList.add("open");
     }
 
-    function closeModal() {
+    backToFolderBtn.addEventListener("click", () => {
+      if (currentFolder) openFolderView(currentFolder);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
       modal.classList.remove("open");
       zoomTarget.innerHTML = "";
-    }
-
-    folderTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const item = currentList[currentIndex];
-        if (!item || item.type !== "folder") return;
-        folderMode = tab.dataset.mode;
-        folderTabs.forEach((t) => t.classList.toggle("active", t === tab));
-        resetZoom();
-        renderFolderMedia(item);
-      });
     });
 
     document.getElementById("zoomInBtn").addEventListener("click", () => {
       scale = Math.min(scale + 0.35, 4);
-      updateTransform();
+      applyZoom();
     });
 
     document.getElementById("zoomOutBtn").addEventListener("click", () => {
       scale = Math.max(scale - 0.35, 0.5);
       if (scale === 1) { panX = 0; panY = 0; }
-      updateTransform();
+      applyZoom();
     });
 
     document.getElementById("zoomResetBtn").addEventListener("click", resetZoom);
 
     viewport.addEventListener("wheel", (e) => {
       e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.2 : -0.2;
-      scale = Math.min(Math.max(scale + delta, 0.5), 4);
-      updateTransform();
+      scale = Math.min(Math.max(scale + (e.deltaY < 0 ? 0.2 : -0.2), 0.5), 4);
+      applyZoom();
     });
 
     viewport.addEventListener("mousedown", (e) => {
-      if (e.target.tagName === "BUTTON" || e.target.tagName === "VIDEO") return;
-      isDragging = true;
+      if (e.target.tagName === "VIDEO") return;
+      dragging = true;
       startX = e.clientX - panX;
       startY = e.clientY - panY;
     });
 
     window.addEventListener("mousemove", (e) => {
-      if (!isDragging) return;
+      if (!dragging) return;
       panX = e.clientX - startX;
       panY = e.clientY - startY;
-      updateTransform();
+      applyZoom();
     });
 
     window.addEventListener("mouseup", () => {
-      isDragging = false;
+      dragging = false;
     });
 
-    function toggleDescriptionSize() {
+    function toggleDesc() {
       descPanel.classList.toggle("text-enlarged");
       toggleTextBtn.textContent = descPanel.classList.contains("text-enlarged")
-        ? "🔽 Shrink Description Text"
-        : "🔍 Enlarge Description Text";
+        ? "🔽 Shrink Description"
+        : "🔍 Enlarge Description";
     }
 
-    modalDesc.addEventListener("click", toggleDescriptionSize);
-    toggleTextBtn.addEventListener("click", toggleDescriptionSize);
+    modalItemDesc.addEventListener("click", toggleDesc);
+    toggleTextBtn.addEventListener("click", toggleDesc);
 
-    document.getElementById("prevBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-      openModal(currentIndex);
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      currentIndex = (currentIndex + 1) % currentList.length;
-      openModal(currentIndex);
-    });
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-
-    window.addEventListener("keydown", (e) => {
-      if (!modal.classList.contains("open")) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
-      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
-      if (e.key === "+" || e.key === "=") document.getElementById("zoomInBtn").click();
-      if (e.key === "-") document.getElementById("zoomOutBtn").click();
-    });
-
-    filterBtns.forEach((btn) => {
+    folderTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
+        folderTabs.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderGallery();
+        activeTab = btn.dataset.folder;
+        renderFolders();
       });
     });
 
-    searchInput.addEventListener("input", renderGallery);
+    searchInput.addEventListener("input", renderFolders);
 
-    renderGallery();
+    renderFolders();
   </script>
 </body>
 </html>
