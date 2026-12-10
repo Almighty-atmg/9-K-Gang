@@ -36,7 +36,7 @@
       position: relative;
     }
 
-    /* ================= LOCK SCREEN (BIG TEXT, NO GLOW) ================= */
+    /* ================= LOCK SCREEN (SINGLE LINE, BIG TEXT, NO GLOW) ================= */
     #vaultGate {
       position: fixed;
       inset: 0;
@@ -56,26 +56,26 @@
     }
 
     .lock-card {
-      width: 100%;
-      max-width: 560px;
+      width: min(94vw, 760px);
       background: #171a29;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      padding: 3rem 2.2rem;
+      padding: 3rem 2rem;
       text-align: center;
     }
 
     .lock-title {
-      font-size: clamp(3.1rem, 8.5vw, 5.1rem);
+      font-size: clamp(2.1rem, 5.4vw, 4.2rem);
       font-weight: 900;
       letter-spacing: -0.5px;
-      line-height: 1.05;
+      line-height: 1.1;
+      white-space: nowrap;
       color: var(--accent-coral);
       margin-bottom: 0.9rem;
     }
 
     .lock-subtext {
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-size: clamp(1rem, 2.3vw, 1.25rem);
       font-weight: 600;
       color: var(--sakura-soft);
       margin-bottom: 2rem;
