@@ -230,9 +230,19 @@
     }
 
     header {
-      padding: 2.8rem 1.5rem 1.8rem;
+      padding: 2.2rem 1.5rem 1.8rem;
       text-align: center;
       border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .header-top-row {
+      max-width: 1200px;
+      margin: 0 auto 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .badge {
@@ -245,7 +255,23 @@
       color: var(--accent-lavender);
       border: 1px solid rgba(200, 182, 255, 0.45);
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+    }
+
+    .lock-now-btn {
+      background: rgba(242, 132, 130, 0.16);
+      color: var(--accent-coral);
+      border: 1px solid rgba(242, 132, 130, 0.5);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .lock-now-btn:hover {
+      background: var(--accent-coral);
+      color: #12131c;
     }
 
     h1 {
@@ -260,6 +286,7 @@
       max-width: 680px;
       margin: 0 auto 1.4rem;
       font-size: 1rem;
+      line-height: 1.55;
     }
 
     .controls {
@@ -387,9 +414,9 @@
     }
 
     .folder-summary {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .open-label {
@@ -493,21 +520,21 @@
       font-weight: 700;
     }
 
-    /* Inside Folder Grid */
+    /* Inside Folder Grid — Cleaner Readability */
     .folder-items-view {
       flex: 1;
       overflow-y: auto;
       padding: 1.4rem 0.6rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.35rem;
       align-content: start;
     }
 
     .item-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       display: flex;
@@ -521,9 +548,10 @@
     }
 
     .item-thumb {
-      height: 190px;
+      height: 185px;
       background: #0d0f18;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .item-thumb img,
@@ -535,27 +563,40 @@
     }
 
     .item-info {
-      padding: 1rem;
+      padding: 1.1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
     }
 
     .item-file {
       font-size: 0.78rem;
       font-family: monospace;
       color: var(--accent-gold);
-      margin-bottom: 0.25rem;
       word-break: break-all;
     }
 
     .item-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
     }
 
     .item-desc-preview {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.45;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    .item-card-cue {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-lavender);
     }
 
     /* Single Item Zoom & Enlargeable Description View */
@@ -591,12 +632,42 @@
       justify-content: center;
       cursor: grab;
       user-select: none;
+      touch-action: none;
       min-height: 280px;
     }
 
     .viewport:active {
       cursor: grabbing;
     }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(24, 27, 43, 0.9);
+      color: var(--accent-lavender);
+      border: 1px solid rgba(200, 182, 255, 0.5);
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-arrow:hover {
+      background: var(--accent-coral);
+      color: #12131c;
+      border-color: var(--accent-coral);
+    }
+
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
 
     #zoomTarget {
       transform-origin: center center;
@@ -623,40 +694,53 @@
     }
 
     .desc-panel.text-enlarged .modal-desc-text {
-      font-size: 1.35rem;
-      line-height: 1.7;
+      font-size: 1.38rem;
+      line-height: 1.72;
       color: #ffffff;
+    }
+
+    .modal-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-lavender);
+      margin-bottom: 0.35rem;
     }
 
     .modal-file-label {
       color: var(--accent-gold);
       font-family: monospace;
       font-size: 0.84rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       word-break: break-all;
     }
 
     .modal-title-text {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--accent-coral);
       margin-bottom: 0.9rem;
     }
 
     .modal-desc-text {
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: #e4eaf7;
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: #edf2fc;
       cursor: pointer;
-      padding: 0.85rem;
+      padding: 0.95rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(200, 182, 255, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(200, 182, 255, 0.4);
+    }
+
+    .desc-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
     }
 
     .enlarge-desc-btn {
       width: 100%;
-      margin-top: 1.1rem;
       padding: 0.75rem;
       background: rgba(200, 182, 255, 0.14);
       border: 1px solid var(--accent-lavender);
@@ -669,6 +753,28 @@
     .enlarge-desc-btn:hover {
       background: var(--accent-lavender);
       color: #11131c;
+    }
+
+    .inline-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .inline-nav-btn {
+      padding: 0.62rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inline-nav-btn:hover {
+      background: var(--accent-coral);
+      color: #12131c;
+      border-color: var(--accent-coral);
     }
 
     footer {
@@ -745,7 +851,10 @@
   <!-- ================= MAIN VAULT ================= -->
   <div class="vault-app" id="vaultApp">
     <header>
-      <div class="badge">CLASS 9-K ARCHIVE</div>
+      <div class="header-top-row">
+        <div class="badge">CLASS 9-K ARCHIVE</div>
+        <button class="lock-now-btn" id="lockVaultBtn" title="Lock Vault">🔒 Lock Vault</button>
+      </div>
       <h1>Class Memory Folders</h1>
       <p>Open any folder to browse photos or videos, click an item to zoom in and pan, and tap any description to enlarge its text.</p>
 
@@ -756,7 +865,7 @@
           <button class="filter-btn" data-folder="Random">Random</button>
           <button class="filter-btn" data-folder="Videos">Videos</button>
           <button class="filter-btn" data-folder="Jaya">Jaya</button>
-          <button class="filter-btn" data-folder="Harl">Harl</button>
+          <button class="filter-btn" data-folder="Harlet">Harlet</button>
           <button class="filter-btn" data-folder="The Girls">The Girls</button>
           <button class="filter-btn" data-folder="Extras">Extras</button>
         </div>
@@ -795,16 +904,25 @@
     <!-- Single Photo / Video Zoom + Description View -->
     <div class="single-item-view" id="singleItemView">
       <div class="viewport" id="viewport">
+        <button class="nav-arrow nav-prev" id="prevItemBtn" title="Previous Item">‹</button>
         <div id="zoomTarget"></div>
+        <button class="nav-arrow nav-next" id="nextItemBtn" title="Next Item">›</button>
       </div>
 
       <div class="desc-panel" id="descPanel">
         <div>
+          <div class="modal-counter" id="modalItemCounter"></div>
           <div class="modal-file-label" id="modalFileName"></div>
           <h3 class="modal-title-text" id="modalItemTitle"></h3>
           <div class="modal-desc-text" id="modalItemDesc" title="Click to enlarge description"></div>
         </div>
-        <button class="enlarge-desc-btn" id="toggleTextBtn">🔍 Enlarge Description</button>
+        <div class="desc-btn-group">
+          <button class="enlarge-desc-btn" id="toggleTextBtn">🔍 Enlarge Description</button>
+          <div class="inline-nav-row">
+            <button class="inline-nav-btn" id="panelPrevBtn">‹ Previous</button>
+            <button class="inline-nav-btn" id="panelNextBtn">Next ›</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -832,6 +950,19 @@
     const passInput = document.getElementById("passInput");
     const authError = document.getElementById("authError");
     const lockCard = document.getElementById("lockCard");
+    const lockVaultBtn = document.getElementById("lockVaultBtn");
+
+    function lockVault() {
+      modal.classList.remove("open");
+      zoomTarget.innerHTML = "";
+      vaultApp.classList.remove("active");
+      vaultGate.classList.remove("unlocked");
+      passInput.value = "";
+      authError.textContent = "";
+      setTimeout(() => passInput.focus(), 100);
+    }
+
+    lockVaultBtn.addEventListener("click", lockVault);
 
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -961,7 +1092,7 @@
         ]
       },
       {
-        name: "Harl",
+        name: "Harlet",
         summary: "wow",
         items: [
           {
@@ -1042,6 +1173,7 @@
     const viewport = document.getElementById("viewport");
     const zoomTarget = document.getElementById("zoomTarget");
     const zoomLabel = document.getElementById("zoomLabel");
+    const modalItemCounter = document.getElementById("modalItemCounter");
     const modalFileName = document.getElementById("modalFileName");
     const modalItemTitle = document.getElementById("modalItemTitle");
     const modalItemDesc = document.getElementById("modalItemDesc");
@@ -1050,6 +1182,7 @@
 
     let activeTab = "all";
     let currentFolder = null;
+    let currentItemIndex = 0;
 
     let scale = 1;
     let panX = 0;
@@ -1057,6 +1190,22 @@
     let dragging = false;
     let startX = 0;
     let startY = 0;
+
+    // Touch pinch & swipe state
+    let isPinching = false;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchLastX = 0;
+    let touchLastY = 0;
+    let isTouchPanning = false;
+
+    function getTouchDistance(t1, t2) {
+      const dx = t1.clientX - t2.clientX;
+      const dy = t1.clientY - t2.clientY;
+      return Math.hypot(dx, dy);
+    }
 
     function renderFolders() {
       const q = searchInput.value.toLowerCase().trim();
@@ -1112,7 +1261,7 @@
       zoomTarget.innerHTML = "";
 
       folderItemsView.innerHTML = "";
-      folder.items.forEach((item) => {
+      folder.items.forEach((item, idx) => {
         const ic = document.createElement("div");
         ic.className = "item-card";
         ic.innerHTML = `
@@ -1127,9 +1276,10 @@
             <div class="item-file">${item.src.replace("media/", "")}</div>
             <h3 class="item-title">${item.title}</h3>
             <p class="item-desc-preview">${item.desc}</p>
+            <div class="item-card-cue">Click to zoom & enlarge →</div>
           </div>
         `;
-        ic.addEventListener("click", () => openSingleItemView(item));
+        ic.addEventListener("click", () => openSingleItemView(idx));
         folderItemsView.appendChild(ic);
       });
 
@@ -1149,7 +1299,12 @@
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     }
 
-    function openSingleItemView(item) {
+    function openSingleItemView(itemIndex) {
+      if (!currentFolder || !currentFolder.items.length) return;
+      const total = currentFolder.items.length;
+      currentItemIndex = ((itemIndex % total) + total) % total;
+      const item = currentFolder.items[currentItemIndex];
+
       folderItemsView.style.display = "none";
       singleItemView.classList.add("active");
       backToFolderBtn.classList.add("visible");
@@ -1159,6 +1314,7 @@
       resetZoom();
 
       modalHeaderTitle.textContent = `${currentFolder.name} / ${item.title}`;
+      modalItemCounter.textContent = `Item ${currentItemIndex + 1} of ${total} in ${currentFolder.name}`;
       modalFileName.textContent = item.src;
       modalItemTitle.textContent = item.title;
       modalItemDesc.textContent = item.desc;
@@ -1169,6 +1325,21 @@
         zoomTarget.innerHTML = `<img src="${item.src}" alt="${item.title}" draggable="false" />`;
       }
     }
+
+    function showPrevItem(e) {
+      if (e) e.stopPropagation();
+      openSingleItemView(currentItemIndex - 1);
+    }
+
+    function showNextItem(e) {
+      if (e) e.stopPropagation();
+      openSingleItemView(currentItemIndex + 1);
+    }
+
+    document.getElementById("prevItemBtn").addEventListener("click", showPrevItem);
+    document.getElementById("nextItemBtn").addEventListener("click", showNextItem);
+    document.getElementById("panelPrevBtn").addEventListener("click", showPrevItem);
+    document.getElementById("panelNextBtn").addEventListener("click", showNextItem);
 
     backToFolderBtn.addEventListener("click", () => {
       if (currentFolder) openFolderView(currentFolder);
@@ -1199,7 +1370,7 @@
     });
 
     viewport.addEventListener("mousedown", (e) => {
-      if (e.target.tagName === "VIDEO") return;
+      if (e.target.tagName === "VIDEO" || e.target.closest("button")) return;
       dragging = true;
       startX = e.clientX - panX;
       startY = e.clientY - panY;
@@ -1214,6 +1385,99 @@
 
     window.addEventListener("mouseup", () => {
       dragging = false;
+    });
+
+    // Touch events: pinch-to-zoom, pan when zoomed, and swipe left/right at 1x zoom
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.target.closest("button")) return;
+      if (e.touches.length === 2) {
+        isPinching = true;
+        isTouchPanning = false;
+        pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+        pinchStartScale = scale;
+      } else if (e.touches.length === 1) {
+        isPinching = false;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchLastX = t.clientX;
+        touchLastY = t.clientY;
+        if (scale > 1) {
+          isTouchPanning = true;
+          startX = t.clientX - panX;
+          startY = t.clientY - panY;
+        } else {
+          isTouchPanning = false;
+        }
+      }
+    }, { passive: true });
+
+    viewport.addEventListener("touchmove", (e) => {
+      if (e.target.closest("button")) return;
+      if (isPinching && e.touches.length === 2) {
+        e.preventDefault();
+        const dist = getTouchDistance(e.touches[0], e.touches[1]);
+        if (pinchStartDist > 0) {
+          const nextScale = pinchStartScale * (dist / pinchStartDist);
+          scale = Math.min(Math.max(nextScale, 0.5), 4);
+          if (Math.abs(scale - 1) < 0.04) {
+            scale = 1;
+            panX = 0;
+            panY = 0;
+          }
+          applyZoom();
+        }
+      } else if (e.touches.length === 1) {
+        const t = e.touches[0];
+        touchLastX = t.clientX;
+        touchLastY = t.clientY;
+        if (isTouchPanning && scale > 1) {
+          e.preventDefault();
+          panX = t.clientX - startX;
+          panY = t.clientY - startY;
+          applyZoom();
+        }
+      }
+    }, { passive: false });
+
+    viewport.addEventListener("touchend", (e) => {
+      if (e.touches.length < 2) {
+        isPinching = false;
+      }
+      if (e.touches.length === 0) {
+        if (!isTouchPanning && scale <= 1) {
+          const dx = touchLastX - touchStartX;
+          const dy = touchLastY - touchStartY;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) {
+              showNextItem();
+            } else {
+              showPrevItem();
+            }
+          }
+        }
+        isTouchPanning = false;
+      }
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        modal.classList.remove("open");
+        zoomTarget.innerHTML = "";
+      }
+      if (!singleItemView.classList.contains("active")) return;
+      if (e.key === "ArrowLeft") showPrevItem();
+      if (e.key === "ArrowRight") showNextItem();
+      if (e.key === "+" || e.key === "=") {
+        scale = Math.min(scale + 0.35, 4);
+        applyZoom();
+      }
+      if (e.key === "-") {
+        scale = Math.max(scale - 0.35, 0.5);
+        if (scale === 1) { panX = 0; panY = 0; }
+        applyZoom();
+      }
     });
 
     function toggleDesc() {
